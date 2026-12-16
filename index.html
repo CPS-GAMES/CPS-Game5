@@ -3,34 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MathHero Addition to 10 Games Hub</title>
+    <title>MathHero Addition to 10 — Game Hub</title>
     <style>
-        body { font-family: system-ui, sans-serif; max-width: 600px; margin: 3rem auto; padding: 0 1rem; text-align: center; }
-        h1 { color: #333; }
-        .game-list { list-style: none; padding: 0; }
-        .game-list li { margin: 1.2rem 0; }
-        .game-list a {
-            display: block; padding: 1.2rem; background-color: #f8f9fa;
-            border: 1px solid #dee2e6; border-radius: 12px;
-            text-decoration: none; color: #212529; font-weight: 600;
-            transition: background-color 0.2s;
+        * { box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 640px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+            text-align: center;
+            background: #f7f9fc;
+            color: #1a346c;
         }
-        .game-list a:hover { background-color: #e9ecef; }
-        .note { margin-top: 2rem; font-size: 0.9rem; color: #6c757d; }
+        h1 { font-size: 1.75rem; }
+        .subtitle { color: #5a6b8c; margin-bottom: 2rem; }
+        .game-list { list-style: none; padding: 0; display: grid; gap: 1rem; }
+        .game-list a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            text-decoration: none;
+            color: inherit;
+            font-weight: 600;
+            transition: all 0.15s;
+        }
+        .game-list a:hover {
+            border-color: #3e66f9;
+            box-shadow: 0 4px 12px rgba(62,102,249,0.15);
+            transform: translateY(-2px);
+        }
+        .emoji { font-size: 1.8rem; }
+        .label { text-align: left; }
+        .label small { display: block; font-weight: 400; color: #6c7a93; font-size: 0.85rem; }
     </style>
 </head>
 <body>
-    <h1>🎮 MathHero: Addition to 10</h1>
-    <p>Click a game to open it in a new tab. Then press <strong>"Play"</strong> to start, and use <strong>F11</strong> (on desktop) or your browser's full-screen option to maximize the game.</p>
+    <h1>🎮 Addition to 10 Games</h1>
+    <p class="subtitle">Pick a game — each opens in fullscreen and starts automatically.</p>
+
     <ul class="game-list">
-        <li><a href="https://mathhero.net/math-games/addition-to-10" target="_blank" rel="noopener">🟢 Play All Games (Opens MathHero)</a></li>
-        <!-- You can also link directly to the game sections with anchors, but the Play button still needs to be clicked. -->
-        <li><a href="https://mathhero.net/math-games/addition-to-10#slime-battle" target="_blank" rel="noopener">🟢 Slime Battle (Scrolls to game)</a></li>
-        <li><a href="https://mathhero.net/math-games/addition-to-10#wacky-racing" target="_blank" rel="noopener">🏎️ Wacky Racing (Scrolls to game)</a></li>
-        <li><a href="https://mathhero.net/math-games/addition-to-10#mushroom-jump" target="_blank" rel="noopener">🍄 Mushroom Jump (Scrolls to game)</a></li>
-        <li><a href="https://mathhero.net/math-games/addition-to-10#bridge-the-gap" target="_blank" rel="noopener">🌉 Bridge the Gap (Scrolls to game)</a></li>
-        <li><a href="https://mathhero.net/math-games/addition-to-10#delivery-service" target="_blank" rel="noopener">📦 Delivery Service (Scrolls to game)</a></li>
+        <li>
+            <a href="slime-battle.html">
+                <span class="emoji">🟢</span>
+                <span class="label">Slime Battle
+                    <small>Defend against the slime raid</small>
+                </span>
+            </a>
+        </li>
+        <li>
+            <a href="wacky-racing.html">
+                <span class="emoji">🏎️</span>
+                <span class="label">Wacky Racing
+                    <small>Race by answering addition facts</small>
+                </span>
+            </a>
+        </li>
+        <li>
+            <a href="mushroom-jump.html">
+                <span class="emoji">🍄</span>
+                <span class="label">Mushroom Jump
+                    <small>Hop across the pond</small>
+                </span>
+            </a>
+        </li>
+        <li>
+            <a href="bridge-the-gap.html">
+                <span class="emoji">🌉</span>
+                <span class="label">Bridge the Gap
+                    <small>Fix the broken bridges</small>
+                </span>
+            </a>
+        </li>
+        <li>
+            <a href="delivery-service.html">
+                <span class="emoji">📦</span>
+                <span class="label">Delivery Service
+                    <small>Deliver the package to your friend</small>
+                </span>
+            </a>
+        </li>
     </ul>
-    <p class="note">Note: Auto-start and automatic full-screen cannot be forced from an external website due to browser security restrictions. The game will open in a new tab ready for you to press "Play".</p>
 </body>
 </html>

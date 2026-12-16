@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Loading game…</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="math-games.css">
+    <link rel="stylesheet" href="games/bundle/embed.css">
+    <style>
+        /* Loading / start overlay */
+        #startOverlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #3e66f9 0%, #1a346c 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            color: white;
+            z-index: 9999;
+            padding: 2rem;
+            text-align: center;
+        }
+        #startOverlay h1 { font-size: 2rem; margin: 0; }
+        #startOverlay p { opacity: 0.85; max-width: 400px; margin: 0; }
+        #startBtn {
+            padding: 1.25rem 3rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: white;
+            color: #1a346c;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            transition: transform 0.15s;
+        }
+        #startBtn:hover { transform: scale(1.05); }
+        #startBtn:active { transform: scale(0.98); }
+
+        /* Hidden game stage until started */
+        .mh-stage { opacity: 0; pointer-events: none; }
+        .mh-stage.running { opacity: 1; pointer-events: auto; }
+
+        /* Hide the game buttons themselves — we auto-click them */
+        .mh-adventure { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div id="startOverlay">
+        <h1 id="gameTitle">Loading…</h1>
+        <p>Tap below to start the game in fullscreen.</p>
+        <button id="startBtn" type="button">▶ Start Game</button>
+    </div>
+
+    <!-- The stage that embed.js will attach to -->
+    <div class="mh-stage" data-mathhero-games data-topic="addition-to-10">
+        <div class="mh-adventures">
+            <button type="button" class="mh-adventure" data-section="slimes-attack"       id="btn-slime-battle"></button>
+            <button type="button" class="mh-adventure" data-section="racing"              id="btn-wacky-racing"></button>
+            <button type="button" class="mh-adventure" data-section="mushroom-jump"       id="btn-mushroom-jump"></button>
+            <button type="button" class="mh-adventure" data-section="bridges"             id="btn-bridge-the-gap"></button>
+            <button type="button" class="mh-adventure" data-section="delivery-service"    id="btn-delivery-service"></button>
+        </div>
+    </div>
+
+    <script type="module" src="games/bundle/embed.js"></script>
+    <script type="module">
+        const GAMES = {
+            'slime-battle':    { id: 'btn-slime-battle',    title: 'Slime Battle' },
+            'wacky-racing':    { id: 'btn-wacky-racing',    title: 'Wacky Racing' },
+            'mushroom-jump':   { id: 'btn-mushroom-jump',   title: 'Mushroom Jump' },
+            'bridge-the-gap':  { id: 'btn-bridge-the-gap',  title: 'Bridge the Gap' },
+            'delivery-service':{ id: 'btn-delivery-service',title: 'Delivery Service' },
+        };
+
+        const params = new URLSearchParams(location.search);
+        const gameKey = params.get('game');
+        const game = GAMES[gameKey];
+
+        if (!game) {
+            document.getElementById('gameTitle').textContent = 'Unknown game';
+            document.getElementById('startBtn').disabled = true;
+        } else {
+            document.title = game.title + ' — Addition to 10';
+            document.getElementById('gameTitle').textContent = game.title;
+        }
+
+        const startBtn = document.getElementById('startBtn');
+        const stage = document.querySelector('.mh-stage');
+
+        startBtn.addEventListener('click', async () => {
+            if (!game) return;
+
+            const btn = document.getElementById(game.id);
+            if (!btn) {
+                alert('Game button not found. Did you download all files?');
+                return;
+            }
+
+            // 1. Click the hidden game button (embed.js listens for this)
+            btn.click();
+
+            // 2. Reveal the stage
+            stage.classList.add('running');
+            document.getElementById('startOverlay').style.display = 'none';
+
+            // 3. Request fullscreen (allowed because this came from a real user click)
+            try {
+                await stage.requestFullscreen();
+            } catch (err) {
+                console.warn('Fullscreen not granted:', err);
+                // Fallback: try on the whole document
+                try { await document.documentElement.requestFullscreen(); } catch {}
+            }
+        });
+    </script>
+</body>
+</html>
